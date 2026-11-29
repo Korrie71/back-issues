@@ -748,6 +748,38 @@ F.`,clue:"c_fence"},
  h:"The Low Tide, Sheet 9",kw:"low tide sheet 9 withdrawn f. sedition",b:``}
 ];
 const BYPG = Object.fromEntries(A.map(a => [a.pg, a]));
+/* The Administration corrects its back pages, a day or two after you have leaned on one. From the day given, the page reads like this.
+   If you read it before that, reader 7 still has the copy it showed you. */
+const FIX = {
+ "111":{ch:3,was:"Friday",b:`Residents of <k>Lantern Row</k> are thanked for their calm during Wednesday night's <k>Weather Visit</k>. Sirens sounded at 23:10. The all-quiet was given at 04:40.
+
+No resident was lost. Lantern Row has been fortunate.
+
+There is no empty flat on Lantern Row. Do not visit it.
+
+Calm Index for the Lantern District this morning: 0.71. Well done.`},
+ "702":{ch:4,was:"Saturday",rows:[["Morrow Flats north","4.02 ppm"],["River, east bank","3.01 ppm"],["Lantern District","2.00 ppm"],["Harbour","2.00 ppm"]],
+  b:`Readings at all four stations are outside normal range and have been since the incident.
+
+The Air Office recommends that the indoor order be kept.
+
+Chief reader: post not filled`,stamp:"CORRECTED"},
+ "359":{ch:5,was:"Monday",items:[`<b>SPACE TO LET.</b> Apply to the Housing Office, Lantern District.`,
+        `<b>LOST:</b> one grey glove, left. Please do not return it. I have made my peace.`,
+        `<b>FOR EXCHANGE:</b> radio, one station only. Works.`,
+        `<b>WANTED:</b> a word that means the day after today. The old one has been retired. Reply box 40.`,
+        `<b>TO THE NEW RESIDENT IN 4-12:</b> welcome. The walls are thin. Be kind to them. A neighbour.`]},
+ "602":{ch:5,was:"Monday",caption:`The night desk, from left: a member of staff, R. Achebe, <k>F. Aster</k> (works desk, still bandaged from the Kalder gates), and a tradesman.`,
+  b:`Eighty years ago this paper was two pages and a borrowed press. Tonight it is twenty-four pages, and the same press.
+
+We asked our works reporter what keeps them at it. "Somebody has to read the small print," Aster said. "Usually it's the only print that matters."
+
+In August a <k>Kalder</k> security guard split Aster's left eyebrow open with a torch while Aster was photographing the tank yard. It will scar. Aster calls it a souvenir.
+
+Here's to eighty more.`},
+ "400":{ch:6,was:"Friday",rows:[["4-09","Occupied. Arrived Q.Y. 6.",409],["4-10","Occupied. Arrived Q.Y. 14.",410],["4-11","Vacant since Q.Y. 20.",411],["4-12","Vacant from Thursday.",412],["4-13","Vacant since Q.Y. 3.",413],["4-14","Occupied. Arrived Q.Y. 9.",414]],
+  b:`Entries are correct as of Thursday. Entries are always correct.`}
+};
 /* cross-references printed at the foot of a page */
 const SEE = {"111":["113","522"], "113":["111"], "112":["400"], "104":["105"], "105":["104","265"], "601":["602"], "604":["603","201"], "603":["605","604"], "201":["202","604"], "202":["216"], "216":["202"],
   "702":["222","607"], "222":["702","607"], "607":["702","222"], "204":["202","606"], "606":["605","603","805"], "225":["356","804"], "356":["225","804"], "804":["606","805","356"], "805":["804","606"], "480":["472","606"], "472":["462","453","480"], "296":["292","235"], "292":["296"], "235":["605","244","238"], "238":["235"], "244":["235"], "230":["354","249"], "354":["230"], "806":["235","238"],
@@ -808,6 +840,9 @@ const QS = [
   h:[`Type: <b>FORECAST</b>`,`Read pages <b>507</b> and <b>518</b>. They are eleven years apart. Look at Thursday.`],
   react:[`"Seperate." The same mistake, eleven years apart.`,`Nobody writes these forecasts. They are played back.`]},
 
+ {id:"qfix",ch:3,sum:"Page 111 said one resident was lost. Since Friday it has been corrected: none.",a:"none",t:`Page 111 has been corrected since Friday. How many residents were lost, it says now?`,ans:["none","no","0","zero","nobody","noone","noresident","noresidents","nil","notone","nonewerelost","noresidentwaslost"],
+  h:[`It is the page about the Weather Visit on your street. Open page <b>111</b> again.`,`Read page <b>111</b>, the second paragraph. If you read it on Friday, click the magenta line at the top to see the copy your reader kept.`],
+  react:[`None. On Friday it said one.`,`They took him on Wednesday. Now they have taken the taking.`,`If Friday can be corrected, so can anything you only remember. Whatever you are sure of from now on, you had better write down.`]},
  {id:"q7",ch:3,sum:"Population 412,000, average age 38: every year, births or not.",a:"472 + 462",t:`Two census pages, years apart, can't both be honest. Pin them.`,pair:[["453","462","472"],["453","462","472"]],ans:[],
   h:[`Type: <b>CENSUS</b>`,`Open page <b>472</b> and press the <b>GREEN</b> key to pin it. Then pin page <b>462</b>, ten years older.`],
   react:[`412,000, both times. Average age 38, both times.`,`Ten years without a single birth, and nobody in Vessen is a day older.`,`Nobody counts this city. Somebody copies out last year's page.`]},
@@ -862,6 +897,9 @@ const QS = [
   h:[`The old newspaper wrote about the Air Office's chief reader. Type: <b>ODUYA</b>`,`Read page <b>607</b>.`],
   react:[`A paper cup of water. "If the water shakes, I read it again."`,`Dr M. Oduya was lost to the weather in Q.Y. 2. And nobody is wasted.`,`You look up, slowly. There is a paper cup of water beside the attendant's terminal. There has been all week.`]},
 
+ {id:"qvac",ch:6,sum:"The Register already has 4-12 vacant from Thursday.",a:"Thursday",t:`The Housing Register was corrected overnight. From which day is flat 4-12 vacant?`,ans:["thursday","thu","thurs","fromthursday","tomorrow","onthursday"],
+  h:[`It is the page that lists every flat on your landing. Type: <b>4-12</b>`,`Read page <b>400</b>. Look at your own row.`],
+  react:[`Thursday. Today is Wednesday.`,`The Register is always correct. So it has been corrected in advance, the way the forecast is typed in advance.`,`Until 23:10 tonight you live in a flat that is already empty.`]},
  {id:"qmark",ch:6,sum:"Every typed line carries its writer's mark.",a:"mark",t:`What does a reader stamp on every line typed with a card? A ___.`,ans:["mark","amark","themark","cardmark"],
   h:[`Type: <b>READER CARD</b>`,`Read page <b>105</b>.`],
   react:[`A mark. For life.`,`There is a small mark at the top right of your screen. It has been there all week.`]},
@@ -967,7 +1005,7 @@ const bitc = n => { let c = 0; while (n){ c += n & 1; n >>= 1; } return c; };
 if (!META.mark || META.mark.length !== 4){ META.mark = [0, 0, 0, 0].map(() => { let b; do { b = 1 + Math.floor(Math.random() * 62); } while (bitc(b) < 2 || bitc(b) > 4); return b; }); lsSet(LM, META); }
 MARK = META.mark;
 let S = null, V = null;
-const RUN = () => 3 + (META.runs || 0);            /* which re-issue you are */
+const RUN = () => 3 + (META.runs || 0), AGAIN = () => META.runs || 0;      /* AGAIN: how many times this player has been through the week */            /* which re-issue you are */
 const saveMeta = () => lsSet(LM, META);
 const save = () => { if (S) lsSet(LS, S); };
 const kin = $("#kin");
@@ -1152,7 +1190,7 @@ function cityLines(list, here, day){
 
 /* ---------- state ---------- */
 function freshState(name){
-  return {v:2, name, ch:1, day:1, min:540, solved:{}, clues:[], leads:["kessel", "4-13", "lantern row"], notes:[], read:{}, con:{}, yh:{}, sus:0, seen:{}, fl:{}, wr:{}, wtry:{}, pins:[], open:[], known:["home", "row", "square", "housing", "rr", "harbour"],
+  return {v:2, name, ch:1, day:1, min:540, solved:{}, clues:[], leads:["kessel", "4-13", "lantern row"], notes:[], read:{}, con:{}, yh:{}, sus:0, seen:{}, fl:{}, wr:{}, wtry:{}, old:{}, pins:[], open:[], known:["home", "row", "square", "housing", "rr", "harbour"],
     res:[], resQ:"", resN:0, resHeld:0, resAmb:"", hints:{}, hintsUsed:0, warned:0, cmds:0, event:null, snap:null, closed:false, wrong:0, page:"100", hist:[]};
 }
 const avail = c => QS.filter(x => x.ch === c);
@@ -1169,7 +1207,7 @@ const curQ = () => S ? (avail(S.ch).find(x => !S.solved[x.id]) || null) : null;
 function coach(){
   if (!V || (V.prompt && !V.coachMsg) || V.kind === "title") return null;
   const last = V.sub === V.pages.length - 1;
-  if (V.alt) return ["Flickering = different. Enter: stop.", Y];
+  if (V.alt) return V.altLab ? [V.altLab, M] : ["Flickering = different. Enter: stop.", Y];
   if (V.coachMsg) return [V.coachMsg, C];
   if (V.dest != null && last) return ["Where to? [ ] on the map is you.", C];
   if (V.opts && last && V.opts.length > 1) return ["Type a number, or click a choice.", C];
@@ -1427,6 +1465,21 @@ function resultsSpec(){
   if (S.resAmb && S.res.length) d.push(["gap"], ["p", S.resAmb, C]);
   return {pg:"190", doc:d};
 }
+/* a page as it reads today, after any correction */
+const fixed = a => { const f = FIX[a.pg]; return f && S.ch >= f.ch ? f : null; };
+const now = a => fixed(a) ? Object.assign({}, a, fixed(a)) : a;
+/* the copy reader 7 kept: the page as you read it, with what has since been taken out in magenta */
+function doBefore(arg){
+  const pg = (String(arg || "").match(/\d{3}/) || [V.pg])[0], a = BYPG[pg], f = a && fixed(a);
+  if (!f) return setStatus("That page is as it always was.", C, 6000);
+  if (!S.old || !S.old[pg]) return setStatus("Reader 7 never showed you the old one.", C, 6000);
+  const flat0 = o => Object.assign({}, o, {photo:false}), txt = l => Array.from(l).map(q => q.mo >= 0 ? "#" : q.ch).join("").trim();
+  const cur = new Set(); paginate(layout(artDoc(flat0(now(a)), true)), 18).forEach(pp => pp.forEach(l => cur.add(txt(l))));
+  let best = null, bn = -1;
+  paginate(layout(artDoc(flat0(a), true)), 18).forEach(pp => { const d = pp.filter(l => txt(l) && !cur.has(txt(l))); d.forEach(l => Array.from(l).forEach(q => { if (q.ch !== " ") q.fg = M; })); if (d.length > bn){ bn = d.length; best = pp; } });
+  show({kind:"page", label:"CALMFAX", pg, alt:[best, best], altPg:[pg, pg], back:pg, altLab:`Old copy (${f.was}). Enter: back.`});
+  setStatus("Magenta: what has been taken out.", M, 9000);
+}
 function pageSpec(n){
   n = String(n);
   switch (n){
@@ -1435,7 +1488,7 @@ function pageSpec(n){
     case "190": return S.resQ ? resultsSpec() : null;
     case "101": return {pg:n, doc:[["band", K, Y, "CALM BULLETIN", "THIS WEEK"], ["dh", W, "This Week's Pages"],
       ["idx", "Weather Visit on Lantern Row", 111], ["idx", "A Note to Lantern Row", 112], ["idx", "Bread Ration Revised", 109], ["idx", "The Civic Reading Room", 104], ["idx", "This Week's Forecast", S.ch >= 4 ? 523 : 522], ["gap"],
-      ["p", "Calm Index for the Lantern District this morning: <b>0.71</b>. Well done."], ["gap"], ["p", "<g>STAY IN. STAY CALM.</g>"]]};
+      ["p", `Calm Index for the Lantern District this morning: <b>${(0.71 - Math.min(9, heat()) * 0.04).toFixed(2)}</b>. ${heat() >= 3 ? "<r>Lantern Row is asked to try harder.</r>" : "Well done."}`], ["gap"], ["p", "<g>STAY IN. STAY CALM.</g>"]]};
     case "199": return {pg:n, doc:howDoc().concat([["brk"], ["dh", Y, "EXTRA KEYS"], ["gap"]],
       [["BACK", "the page you were on before"], ["601", "jump straight to a page"], ["NOTES", "questions and evidence"], ["COMPARE", "507 518: flick between two"], ["ASK", "and a word: ask at the desk"], ["LOOK", "look around the room"], ["SOUND", "sound on or off"], ["RESTART", "give up this visit"]].map(r => ["kv", r[0], r[1], null, 10]),
       [["gap"], ["p", "<c>The lamp at the top of your screen is the attendant's interest in you. Keep it low.</c>"], ["gap"], ["p", "<y>The night desk fetched its pages with two words. This reader still knows them.</y>"]])};
@@ -1455,10 +1508,14 @@ function pageSpec(n){
         ["p", "If you ever see me agree with them afterwards, it isn't me agreeing.", M], ["gap"],
         ["p", "<c>They stopped the press on Friday. This was never set. It has waited twenty-two years for two words.</c>"]]};
     case "040": wonder(`Box 40 holds a reply for me. "You always ask."`); return {pg:n, doc:[["band", K, W, "SMALL NOTICES", "BOX 40"], ["dh", W, "Replies Held: 1"], ["p", "<c>For the resident who wanted a word that means the day after today. Never collected.</c>"], ["gap"],
-      ["p", "The word is tomorrow.", M], ["gap"], ["p", "I keep it for you. You always ask, in your first week, and you never come for the answer.", M], ["gap"], ["p", "There is one, you know. Even here. Knock twice.", M], ["gap"], ["p", "A neighbour.", M]]};
+      ["p", "The word is tomorrow.", M], ["gap"], ["p", "I keep it for you. You always ask, in your first week, and you never come for the answer.", M], ["gap"], ["p", "There is one, you know. Even here. Knock twice.", M], ["gap"], ["p", "A neighbour.", M]].concat(AGAIN() >= 2 ? [["brk"], ["dh", W, "Replies Held: 2"], ["p", "<c>For the same resident. Never collected.</c>"], ["gap"],
+        ["p", "I can only count you by the bread. By the bread, this is at least your third time next door.", M], ["gap"],
+        ["p", "You never keep what you learn, so I will keep it here.", M], ["gap"],
+        ["p", "On Saturday an officer sits in your chair. You know his face from an old photograph. By Tuesday you will know his name. Say it to him.", M], ["gap"],
+        ["p", "And two words of his will fetch a page out of your reader that is on no list. They are in the same old story.", M], ["gap"], ["p", "A neighbour.", M]] : [])};
     case "888": return {pg:n, doc:[["band", K, W, "SUBTITLES", "READING ROOM"], ["gap"]].concat(AMBIENT.slice(0, 4).map(t => ["p", "(" + t + ")", C]), [["gap"], ["p", "(Far below the building, very faint: a ping. Then another. Somebody down there is still listening for something.)", Y]])};
-    case "412": return {pg:n, doc:[["band", K, G, "HOUSING OFFICE", "FLAT RECORD"], ["dh", W, "FLAT 4-12"], ["kv", "NAME", safe(S.name)], ["kv", "SINCE", "Q.Y. 19, from Sector 5."],
-      ["kv", "PRIOR", "Q.Y. 11 to 18: <x>deleted</x>. Before Q.Y. 11: <x>deleted</x>."], ["kv", "CALM", (0.71 - S.sus * 0.003).toFixed(2)], ["kv", "MARKS", "<y>Scar, left brow (childhood fall).</y>"], ["kv", "CARD", "[mark]"], ["kv", "NOTES", "<x>Recurs. Keep in 4-12.</x>"]]};
+    case "412": return {pg:n, doc:[["band", K, G, "HOUSING OFFICE", "FLAT RECORD"], ["dh", W, "FLAT 4-12"], ["kv", "NAME", safe(S.name)], ["kv", "SINCE", "Q.Y. 19, from Sector 5."], S.ch >= LAST ? ["kv", "UNTIL", "<r>Wednesday, 23:10.</r>"] : null,
+      ["kv", "PRIOR", "Q.Y. 11 to 18: <x>deleted</x>. Before Q.Y. 11: <x>deleted</x>."], ["kv", "CALM", (0.71 - S.sus * 0.003).toFixed(2)], ["kv", "MARKS", "<y>Scar, left brow (childhood fall).</y>"], ["kv", "CARD", "[mark]"], ["kv", "NOTES", "<x>Recurs. Keep in 4-12.</x>"]].filter(Boolean)};
     case "413": return {pg:n, doc:[["gap"], ["gap"], ["raw", bigText("P413", R)], ["gap"], ["center", W, "THIS PAGE HAS NEVER BEEN IN USE", 0], ["gap"], ["p", "<g>Residents who remember this page are remembering incorrectly.</g>"]]};
     case "211": return S.read["211"] ? unlisted8() : null;
   }
@@ -1471,7 +1528,9 @@ function pageSpec(n){
       ["p", a.pg === "808" ? "Unlisted number: <b>211</b>. Type it to ask for it." : "Unlisted number: <x>000</x>"]]};
   }
   if (a.ch > S.ch) return {held:1};
-  return {pg:n, doc:artDoc(a).concat(tailDoc(a)), art:a};
+  const doc = artDoc(now(a)).concat(tailDoc(a));
+  if (fixed(a) && S.old && S.old[n]) doc.splice(1, 0, ["p", `<a c="before ${n}"><m>Changed since you read it. Click here.</m></a>`]);
+  return {pg:n, doc, art:a};
 }
 function hasY(v){ return v.pages.some(p => p.some(l => l.some && l.some(c => c.y !== undefined))); }
 function openPage(sp, o){
@@ -1481,6 +1540,12 @@ function openPage(sp, o){
   show(Object.assign({kind:"page", label:"CALMFAX"}, sp));
   const a = sp.art;
   if (a){
+    S.old = S.old || {};
+    if (FIX[a.pg] && !fixed(a)) S.old[a.pg] = 1;
+    else if (fixed(a) && S.old[a.pg] && !S.seen["fx" + a.pg]){
+      S.seen["fx" + a.pg] = 1; sPing(); setStatus("This is not the page you read.", M, 9000);
+      wonder(`Page ${a.pg} is not the page I read on ${FIX[a.pg].was}. They correct what I have read. Reader 7 keeps the old copy.`);
+    }
     S.read[a.pg] = 1;
     if (a.clue && a.clueOn !== "reveal") addClue(a.clue);
     (a.leads || []).forEach(addLead);
@@ -1641,6 +1706,7 @@ function runCmd(raw){
     case "reveal": case "show": return doReveal();
     case "compare": case "flick": return doCompare(a);
     case "pin": case "unpin": return doPin();
+    case "before": case "old": case "was": return doBefore(a);
     case "notes": case "notebook": return goPage("000", {roll:false});
     case "hint": return doHint();
     case "ask": case "talk": return doAsk(a);
@@ -1872,12 +1938,13 @@ function writeLine(n, done){
     if (hit.soft) return story("NOTEBOOK", [shown, hit.say, `You leave it standing, and start the line again underneath.`], again);
     miss(shown, hit.say);
   };
+  const rem = n < LAST && AGAIN() && META.last && META.last.wr && META.last.wr[n] === 1;      /* a line you wrote the last time round: the hand remembers */
   const paper = ["Two wrong words can be rubbed out.", "One more can be rubbed out.", "The paper is thin here. Be sure."][3 - left()];
   story("NOTEBOOK", [["dh", n === LAST ? M : Y, n === LAST ? "THE LAST LINE" : "WRITE IT DOWN"], ["p", W0.ask], ["gap"]].concat(truthLines(n, null, 1), [["gap"],
     W0.bank ? ["p", "Words from today's pages:"] : ["p", "<c>No words to choose from. This one is yours.</c>"],
     W0.bank ? ["p", W0.bank.map(b => `<a c="${b[0].toLowerCase()}">${b[0]}</a>`).join(" <c>·</c> ")] : null, ["gap"], ["p", `<c>${paper}</c>`]]), null, null,
-    {prompt:{label:"Write", f:say}, chips:1, slow:left() === 3, coachMsg:W0.bank ? (COARSE ? "Tap the word that ends the line." : "Click the word that ends the line.") : "Type the name, then Enter.",
-     fast:[null, null, null, {l:"Hint", f:hint}], ghostW:n === LAST ? ["f. aster", "aster"] : null,
+    {prompt:{label:"Write", f:say}, chips:1, slow:left() === 3, coachMsg:rem ? "Your hand has written this before." : W0.bank ? (COARSE ? "Tap the word that ends the line." : "Click the word that ends the line.") : "Type the name, then Enter.",
+     fast:[null, null, null, {l:"Hint", f:hint}], ghostW:n === LAST ? ["f. aster", "aster"] : rem ? [word.toLowerCase()] : null,
      wl:{n, ok:word, bank:(W0.bank || []).map(b => ({w:b[0], ok:!b[1], soft:!!b[2]})), left:left()}});
 }
 /* the end of a day in the room: first you write the line, then you see where that leaves you */
@@ -1896,15 +1963,40 @@ const RR = {pl:"rr", when:"READER 7"};
 const AFTER = {1:"h_shop", 2:"h_square", 3:"h_east", 4:"h_press", 5:"h_tin"};      /* where the evening starts, once the room has closed */
 function dayStart(n){
   ({2:["forecast", "air office", "quiet"], 3:["born", "sector 5"], 4:["reading room", "4-12", "forecast"], 5:["outside"], 6:["reader card"]}[n] || []).forEach(addLead);
-  S.ch = n; S.day = n; S.min = 540; S.sus = n === LAST ? 30 : 0; S.warned = 0; S.closed = false; S.res = []; S.resQ = ""; S.resFlag = 0; S.pins = []; S.hist = []; S.page = "100"; PAT.warn = 0; PAT.t = 0; WH.t = 25 + Math.random() * 25; WH.until = 0;
+  S.ch = n; S.day = n; S.min = 540; S.sus = n === LAST ? 30 : S.fl.turned ? 12 : 0; S.warned = 0; S.closed = false; S.res = []; S.resQ = ""; S.resFlag = 0; S.pins = []; S.hist = []; S.page = "100"; PAT.warn = 0; PAT.t = 0; WH.t = 25 + Math.random() * 25; WH.until = 0;
   S.event = {name:"day"}; S.snap = null; save();
   dayPage();
+}
+/* what you did is not only counted at the end: the next morning shows it. Each of these is seen once, two at most in a morning. */
+const MARKS = [
+  [2, () => heat() >= 3, `Reader 7 has been turned on its bench. Your screen faces the attendant's desk now. <r>The lamp starts warm.</r>`, () => { S.fl.turned = 1; S.sus = Math.max(S.sus, 12); }],
+  [2, f => f.sign, `On Lantern Row this morning two men were whitewashing a shop sign. They had done it once already. The gold kept coming through.`],
+  [2, f => f.name || f.clerk, `The clerk from the Housing Office is sitting at reader 4. He has no page up. His chair is turned your way.`],
+  [3, f => f.vey1 || f.vey2, `A new card is pinned by the door: <b>RESIDENTS ARE REMINDED THAT FLATS DO NOT HAVE NEIGHBOURS. FLATS HAVE WALLS.</b>`],
+  [3, f => f.lsquare, `Crossing the square you saw that the bench by the siren post is gone. The bolts are still in the ground.`],
+  [4, f => f.van || f.lward, `Somebody hung your coat up for you when you came in. Nobody has done that before. Its pockets have been emptied, and filled again in a different order.`],
+  [5, f => f.lpress, `You passed the end of Press Street on your way here. There is fresh mortar where the alley was.`],
+  [6, f => f.call || f.lharb, `The harbour siren has been going since six. The Bulletin says it is being tested.`],
+  [6, f => f.lund, `There is a pencil lying on the bench at reader 7. Nobody in this room is allowed a pencil. Nobody has seen it but you.`],
+  [2, f => (f.rub | 0) >= 2, `Somebody has left a new rubber on your bench. It is a kindness. It is also a count.`],
+  [2, f => (f.caught | 0) >= 1, `The attendant's desk has been moved a hand's width since yesterday. It looks down your row now.`]
+];
+function marks(){
+  const out = [];
+  MARKS.forEach((m, i) => { if (out.length < 2 && S.ch >= m[0] && !S.seen["mk" + i] && m[1](S.fl)){ S.seen["mk" + i] = 1; out.push(m[2]); if (m[3]) m[3](); } });
+  return out;
 }
 function dayPage(){
   const c0 = CH[S.ch], parts = [pic("rr"), ["dh", Y, `DAY ${S.day}  ${c0.dn.toUpperCase()}`], ["p", `<c>Week ${c0.wk}, Q.Y. 22. ${c0.t.replace(/\.$/, "")}.</c>`], ["gap"]];
   if (S.ch === 1){ wonder(`"Reader 7. Of course." Why of course?`); wonder("Marks are scratched into my desk. Who is counting, and what?"); }
   if (S.ch === 1) parts.push(`You show your resident card. The attendant gives you reader 7 and a long look. <g>"Reader 7,"</g> they say. <g>"Of course."</g>`, `There is a paper cup of water beside their terminal, and nothing else on the desk at all.`);
+  if (S.ch === 1 && AGAIN()){
+    parts.push(`They had the card for reader 7 in their hand before you reached the desk. They put it down again, and made you ask.`);
+    wonder("The attendant had my reader card out before I asked for it.");
+    if (META.last && META.last.mina) parts.push(`At reader 2 there is a young woman with one page on her screen. She looks up as you pass, the way you look at a word you have forgotten.`);
+  }
   parts.push(lookText());
+  if (S.ch > 1) marks().forEach(t => parts.push(t));
   if (S.ch === LAST) parts.push(`The lamp at the top of your screen is already lit.`);
   parts.push(["task", c0.o, "TODAY"]);
   const go0 = () => { S.event = null; save(); goPage("100", {roll:false, push:false}); };
@@ -2061,6 +2153,9 @@ STEP.note1 = function(){
   at("THU 21:30", 1);
   story("home", [pic("home"), `There is no bread on your mat this evening. There has been bread on your mat every Thursday for three years.`,
     `You sit at the table with the sheet from behind the radiator. You must have slept, because the set says 21:30, and a ration form is lying just inside your door, folded once. Block capitals, in pencil:`, NOTE("HE IS NOT DEAD. DON'T MAKE A NOISE ABOUT IT."),
+    AGAIN() ? (() => { const L = META.last && META.last.wr ? TRUTHS.slice(0, 5).filter((t, i) => META.last.wr[i + 1] === 1) : [];
+      wonder("My table is dented with writing in my own hand. I have never written at this table.");
+      return `You lean on the table to get up, and feel it under your palm. The pine is dented all over with writing, pressed through from sheets that are long gone. ` + (L.length ? `${NUMW[L.length]} line${L.length > 1 ? "s" : ""}. Your fingers can read the top one: ` + NOTE(L[0].join(" ")) : `You can't make out one word. Whoever sat here was sure of nothing.`); })() : null,
     `No name. You open the door. The landing is empty, the stairs are empty, and the door of 4-13 is still standing open on nothing.`,
     `Somebody knows what you did today. Somebody knows more than you do.`], () => { wonder("Somebody pushes notes under my door. Who knows what I am doing?"); go("dr0"); });
 };
@@ -2068,7 +2163,7 @@ STEP.note1 = function(){
 const VEY = t => `<b>VEY:</b> <g>"${t}"</g>`;
 STEP.vey1 = function(){
   at("SAT 19:30");
-  const out = () => story("home", [`He stands. At the door he stops, and looks at the wall you share with 4-13 for a moment too long.`,
+  const out = () => story("home", [AGAIN() ? VEY("This chair. I have sat in this chair before today, haven't I?") : null, AGAIN() ? `You tell him no. It is true, as far as either of you knows.` : null, `He stands. At the door he stops, and looks at the wall you share with 4-13 for a moment too long.`,
     VEY("Thin walls. There used to be a smell on this landing. I can't think what."), `He shakes it off, the way you shake off a dream.`,
     `He leaves a card on your table: <b>REST ASSESSMENT. WEDNESDAY, 23:10. THE RESIDENT IS ASKED NOT TO GO ANYWHERE.</b>`,
     ["brk"], `You sit on at the table after he has gone. When you look up, the set says an hour has passed, and you can't account for the hour. A folded ration form is lying on the mat. Block capitals, in pencil:`, NOTE("YOU KNOW HIS FACE."),
@@ -2166,7 +2261,8 @@ STEP.ward = function(){
 };
 STEP.tomas = function(){
   at("MON 07:15");
-  story("block", [pic("block"), `Footsteps on the landing. A key in the lock of 4-13.`, `A man is carrying a cardboard box into the empty flat. Grey cardigan. Hands white with flour. It's Ivo.`, `He smiles at you the way you smile at a stranger. <g>"Tomas Rell. Just arrived. Sector 5. They say the walls are thin here."</g>`], null, [
+  story("block", [pic("block"), `Footsteps on the landing. A key in the lock of 4-13.`, `A man is carrying a cardboard box into the empty flat. Grey cardigan. Hands white with flour. It's Ivo.`, `He smiles at you the way you smile at a stranger. <g>"Tomas Rell. Just arrived. Sector 5. They say the walls are thin here."</g>`,
+    AGAIN() ? `He looks at your face, then at your door, then at your face again. <g>"Have you been here long? Only, on the stairs I thought: I know that one."</g> He laughs at himself. You don't.` : null], null, [
     {t:`Say: "Ivo?"`, risk:1, f:() => { flag("said"); story("block", [`He looks at you a moment too long. <g>"Tomas,"</g> he says again, slowly, as if he's checking.`, `Then: <g>"Do you like rye? I don't know why I asked that."</g>`, `Somewhere below you on the stairs, a door that was open closes quietly.`], () => go("h_d4")); }},
     {t:`Say: "Welcome to Lantern Row."`, f:() => story("block", [`<g>"Thank you."</g> He sniffs the air of the landing. <g>"Smells like bread here."</g>`, `It doesn't. It smells of nothing. There is a loaf on your mat when you come back.`], () => go("h_d4"))}]);
 };
@@ -2353,7 +2449,7 @@ function ending(kind){
   const r = RUN(), st = {readN:Object.keys(S.read).length, total:A.length, hints:S.hintsUsed}, gone = ivoGone(), file = fileDoc(kind);
   const WHY = {call:"A man on a barge is still shaking.", lward:"You were found on the ward before your bed was made.", lharb:"The men on the barge saw you.", caught:"I have read a good deal over your shoulder this week.", lpress:"You put your foot through a step on Press Street.", lshop:"You stood too long at a vacant shop.", lsquare:"You were seen at the siren post.", sign:"Gold letters, in the street.", vey1:"You told my officer about your neighbour.", vey2:"You said a retired name to my officer.", van:"You followed a van.", name:"You said a retired name across a counter.", clerk:"You asked the clerk about yourself.", red:"You asked my readers for every wrong word there is.", rub:"You rubbed out a good deal, for a calm reader."};
   const why = Object.keys(WHY).filter(k => S.fl[k]).slice(0, 2).map(k => WHY[k]).join(" ");
-  META.endings[kind] = 1; META.names.push(S.name); META.names = META.names.slice(-2); META.runs = (META.runs || 0) + 1; saveMeta(); lsDel(LS);
+  META.last = {wr:Object.assign({}, S.wr), mina:!!S.fl.mina, lund:!!S.fl.lund, gone}; META.endings[kind] = 1; META.names.push(S.name); META.names = META.names.slice(-2); META.runs = (META.runs || 0) + 1; saveMeta(); lsDel(LS);
   const day1 = [pic("home")].concat(gone ? [
     `4-13 is vacant. It has been vacant since Q.Y. 3. Nobody brings you bread, and you don't know that anybody ever did.`, `Some evenings you find you have put two bowls on the table. You put one back.`] : [
     `There's a man in 4-13 who brings you rye bread. You don't know his name. He watches you eat it, the way you'd watch a candle he keeps having to relight.`, `<g>"You used to,"</g> he starts, and stops.`]);
@@ -2415,7 +2511,7 @@ function signOn(name){
   name = safe(name).trim().slice(0, 22);
   if (!name){ const sv = lsGet(LS); if (sv && sv.name) return resumeGame(sv); return setStatus("The reader needs a name. Any name.", R, 6000); }
   if (/^f?\.?\s*aster$/i.test(name)) return setStatus("NAME NOT IN USE. Type another.", R, 6000);
-  STAT.msg = ""; statQ = []; S = freshState(name); go("pro");
+  STAT.msg = ""; statQ = []; S = freshState(name); if (AGAIN() >= 2) S.leads.push("box 40"); go("pro");
 }
 function resumeGame(sv){
   S = sv; STAT.msg = ""; statQ = [];
