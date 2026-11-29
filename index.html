@@ -1768,16 +1768,7 @@ function act(ln){
    The reader also finishes certain words for you (ghost): this card has typed them before. */
 function wonder(t){ if (!S) return; S.open = S.open || []; if (!S.open.includes(t)){ S.open.push(t); save(); } }
 const WH = {t:30, until:0, msg:""};
-const WHISPER = {1:["you always start here", "knock twice", "the bread is good"], 2:["the air never changed", "same typo. same tape.", "count them"], 3:["they come back", "nobody is wasted", "you counted this before"],
-  4:["look closely at the picture", "left eyebrow", "4-12  4-12  4-12"], 5:["who is watching you read", "the water is shaking", "ask who pays"], 6:["the day the courier died", "leave a line", "hello again"]};
-function whisperTick(){
-  if (WH.until){ if (Date.now() > WH.until) WH.until = 0; return; }
-  if (!TIMED || !S || !V || V.kind !== "page" || V.alt || busy || BOX || S.event || PAT.warn > 0) return;
-  WH.t -= .25; if (WH.t > 0) return;
-  const l = WHISPER[S.ch] || WHISPER[1], n = (S.seen.wh | 0); S.seen.wh = n + 1;
-  WH.t = 45 + Math.random() * 45; WH.msg = l[n % l.length]; WH.until = Date.now() + 1900; sNoise(.12);
-  wonder("Lines come up on my screen that are on no page. Then they go.");
-}
+/* the whispers under the page were cut in v16: the corrected pages do that job, and the lines pulled the eye off the text */
 const KNOWN = ["aster", "kalder", "kessel", "low tide", "morrow flats", "sector 5", "sleep lines", "re-issue", "agitator", "oduya", "sheet 9", "remediation", "courier"];
 function ghost(){
   if (!S || !V || V.alt || (V.kind !== "page" && !V.ghostW)) return "";
@@ -2529,7 +2520,7 @@ function resumeGame(sv){
 setInterval(() => {
   phase++; statusTick();
   if (V && V.alt && phase % 2 === 0) altPhase ^= 1;
-  patrolTick(); whisperTick();
+  patrolTick();
   if (V && V.timer && TIMED && Date.now() >= V.timer.end){ const f = V.prompt.f, v = kin.value; kin.value = ""; sBuzz(); f(v); }
   if (S && V && V.kind === "page" && !V.alt && !busy && !S.event){
     if (S.min >= 1080 && !S.closed){ S.closed = true; box(`"We close at six," the attendant says. "But stay. For you, we stay open."`); }
